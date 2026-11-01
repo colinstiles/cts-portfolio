@@ -283,7 +283,7 @@ h1 em, h2 em {
 .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--paper-3); }
 .card img.logo { object-fit: scale-down; object-position: center; background: #000; }      /* small logo: show at natural size on black, never upscaled */
 .group-title { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-.center + .group-title { margin-top: 72px; }
+.center + .group-title, .card-grid + .group-title { margin-top: 72px; }
 .card-body { padding: 20px 22px 24px; }
 .card-body .eyebrow { margin-bottom: 8px; color: var(--brown); }
 .card-body h3 { margin-bottom: 8px; }
