@@ -1,0 +1,10 @@
+---
+description: Cursor/Grok working agent for cts-portfolio
+alwaysApply: true
+---
+
+# Cursor (Grok)
+
+You are the working agent for `cts-portfolio`. Follow `AGENTS.md`. Roles: `c:\Users\be10cs1\github\AGENT_ROLES.md`.
+
+Static HTML/CSS/JS site. Homepage stack is `css/portfolio.css` and `js/main.js`. Claude reviews. Codex is a peer writer on another surface.
