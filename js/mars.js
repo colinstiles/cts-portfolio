@@ -12,6 +12,7 @@
     var host = document.getElementById('mars-globe');
     var projects = (window.PortfolioProjects || []).filter(function (p) { return p.body === 'mars'; });
     if (!host || !projects.length) { return; }
+    host.hidden = false;                                   // context must be created while the globe is shown
 
     var wrap = host.parentNode;                            // .globe-wrap, so the Earth can dim while Mars is selected
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,20 +113,54 @@
         ctx.putImageData(frame, 0, 0);
     }
 
-    function loadTexture() {
-        var img = new Image();
-        img.onload = function () {
-            var w = 1536, h = 768;                          // shrink once so sampling a ~440px disc does not alias
-            var c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            var cx = c.getContext('2d');
-            cx.imageSmoothingQuality = 'high';
-            cx.drawImage(img, 0, 0, w, h);
+    function showFlat(source) {
+        ctx.clearRect(0, 0, N, N);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(N / 2, N / 2, (N / 2) - 0.5, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(source, 0, 0, N, N);
+        ctx.restore();
+        host.style.background = 'transparent';
+    }
+
+    function useSource(source) {
+        var w = 1024, h = 512;                              // shrink once so sampling a ~440px disc does not alias
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var cx = null;
+        try { cx = c.getContext('2d', { willReadFrequently: true }); } catch (err) { cx = null; }
+        if (!cx) { cx = c.getContext('2d'); }
+        if (!cx) { showFlat(source); return; }
+        cx.drawImage(source, 0, 0, w, h);
+        try {
             tex = { w: w, h: h, data: cx.getImageData(0, 0, w, h).data };
-            host.classList.add('ready');
-            dirty = true;
-        };
-        img.src = TEXTURE_URL;                              // on failure the CSS terracotta disc stays
+        } catch (err) {
+            showFlat(source);                               // pixel read blocked: still show the map
+            return;
+        }
+        host.classList.add('ready');
+        host.style.background = 'transparent';
+        dirty = true;
+        render();
+    }
+
+    function loadTexture() {
+        function fromImage() {
+            var img = new Image();
+            img.onload = function () { useSource(img); };
+            img.src = TEXTURE_URL;
+        }
+        if (window.fetch && window.createImageBitmap) {
+            fetch(TEXTURE_URL).then(function (res) {
+                if (!res.ok) { throw new Error('texture'); }
+                return res.blob();
+            }).then(function (blob) {
+                return createImageBitmap(blob);
+            }).then(useSource).catch(fromImage);
+            return;
+        }
+        fromImage();
     }
 
     // ---- Interaction ----
@@ -189,7 +224,6 @@
         }).observe(host);
     }
 
-    host.hidden = false;
     placePins();
     loadTexture();
     requestAnimationFrame(tick);

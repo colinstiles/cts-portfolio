@@ -11,17 +11,18 @@
 */
 
 :root {
-    /* Colors */
-    --primary-color: #556B2F; /* Dark Olive Green */
-    --primary-color-rgb: 85, 107, 47;
-    --secondary-color: #8B4513; /* Saddle Brown */
-    --text-color-dark: #4B3A26; /* Dark Brown */
-    --text-color-light: #F5F5DC; /* Beige */
-    --text-color-light-rgb: 245, 245, 220;
-    --background-light: #FCFBF4; /* Very Light Cream */
-    --background-dark: #EAE7DC; /* Light Tan */
-    --background-dark-rgb: 234, 231, 220;
-    --border-color: #D2B48C; /* Tan */
+    /* Dark palette shared with challenge.colinstiles.com.
+       --text-color-light is the ink used on olive fills (page black), not a light text color. */
+    --primary-color: #9CBB74;
+    --primary-color-rgb: 156, 187, 116;
+    --secondary-color: #D99A5B;
+    --text-color-dark: #F2EFE4;
+    --text-color-light: #15150F;
+    --text-color-light-rgb: 21, 21, 15;
+    --background-light: #1E2017;
+    --background-dark: #15150F;
+    --background-dark-rgb: 21, 21, 15;
+    --border-color: #3A3B2D;
 
     /* Fonts */
     --font-family-base: 'Lato', sans-serif;

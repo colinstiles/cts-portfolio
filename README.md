@@ -6,6 +6,8 @@ Personal GIS portfolio site for Colin T. Stiles, hosted on GitHub Pages.
 
 Live site: [colinstiles.com](https://colinstiles.com)
 
+Last Updated: 2026-11-09
+
 ## Overview
 
 This repository contains a static portfolio website built with HTML, CSS, and JavaScript. It highlights geospatial work including:
