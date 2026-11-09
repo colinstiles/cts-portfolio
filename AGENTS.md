@@ -2,7 +2,14 @@
 
 This document defines standard operating procedures, environmental constraints, and coding standards for AI coding agents working in Tennessee Department of Agriculture (TDA) GIS and Analytics repositories.
 
-These instructions are intended for Codex in VS Code and may also be followed by other coding agents such as Cline or Gemini.
+These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
+
+## Cursor and Grok
+
+- Cursor with Grok is the working agent in Cursor. The thread name is this repository's folder name. Role details: `../../AGENT_ROLES.md`.
+- Cursor loads this file and `.cursor/rules/`. Grok CLI also loads `~/.grok/AGENTS.md`.
+- Shared rules belong here. Claude-only notes belong in `CLAUDE.md`.
+- Grok/xAI is a personal provider. This file still classifies the repo as TDA work content by default; do not send restricted TDA data to personal Grok/xAI without explicit authorization. The public site itself is personal portfolio material.
 
 ## Primary Objective
 
@@ -11,7 +18,7 @@ Make the smallest safe change that satisfies the user's request while preserving
 ## Repository Data Classification
 
 - Treat this repository and repositories created from this template as Tennessee Department of Agriculture work content by default.
-- Do not open the repository with personal Gemini, personal cloud tools, or other personal-provider tools unless the user explicitly confirms the content is approved for cross-provider use.
+- Do not open the repository with personal Gemini, personal Grok/xAI, personal cloud tools, or other personal-provider tools unless the user explicitly confirms the content is approved for cross-provider use.
 - If the repository may contain employer-confidential, customer, regulated, or otherwise restricted data, keep it within approved TDA work accounts and tools.
 
 ## VS Code Repository Access
