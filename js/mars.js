@@ -11,7 +11,8 @@
 
     var host = document.getElementById('mars-globe');
     var projects = (window.PortfolioProjects || []).filter(function (p) { return p.body === 'mars'; });
-    if (!host || !projects.length) { return; }
+    var challengePins = window.PortfolioChallengeMars || [];
+    if (!host || (!projects.length && !challengePins.length)) { return; }
     host.hidden = false;                                   // context must be created while the globe is shown
 
     var wrap = host.parentNode;                            // .globe-wrap, so the Earth can dim while Mars is selected
@@ -30,35 +31,55 @@
     label.textContent = 'Mars';
     host.appendChild(label);
 
-    // View centre (degrees). Start with the pin visible but off-centre so it reads as a globe, not a target.
-    var view = { lon: projects[0].lon + 38, lat: 14 };
+    // Face the great-circle midpoint of the Mars maps so both pins start on the front.
+    function frontView(pins) {
+        if (pins.length === 1) { return { lon: pins[0].lon + 38, lat: 14 }; }
+        var s = [0, 0, 0];
+        pins.forEach(function (p) {
+            var f = p.lat * RAD, l = p.lon * RAD;
+            s[0] += Math.cos(f) * Math.cos(l);
+            s[1] += Math.cos(f) * Math.sin(l);
+            s[2] += Math.sin(f);
+        });
+        var n = Math.hypot(s[0], s[1], s[2]) || 1;
+        return { lon: Math.atan2(s[1], s[0]) / RAD, lat: Math.asin(s[2] / n) / RAD };
+    }
+    var view = frontView(projects.concat(challengePins));
     var flight = null;
     var dragging = false;
     var last = null;
     var dirty = true;
     var onscreen = true;
 
-    // ---- Pins (real buttons, so they are focusable and open the embedded app) ----
-    var pinEls = projects.map(function (p) {
+    // ---- Pins (real buttons, so they are focusable). Project pins launch the embedded app.
+    // Challenge pins open that day's map on challenge.colinstiles.com.
+    function makePin(p, challenge) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'mars-pin';
-        b.setAttribute('aria-label', p.title + ', ' + p.place + '. Launches the app.');
-        b.title = p.title;
-        if (p.app) {
+        b.title = p.short || p.title;
+        b.setAttribute('aria-label', (p.short || p.title) + ', ' + p.place + (challenge ? '. Opens the map.' : '. Launches the app.'));
+        if (challenge) {
+            b.addEventListener('click', function (e) {
+                e.stopPropagation();
+                window.open(p.href, '_blank', 'noopener');
+            });
+        } else if (p.app) {
             b.setAttribute('data-app-url', p.app.url);
             b.setAttribute('data-app-title', p.app.title);
         }
         host.appendChild(b);
-        return b;
-    });
+        return { lon: p.lon, lat: p.lat, el: b };
+    }
+    var pinItems = projects.map(function (p) { return makePin(p, false); })
+        .concat(challengePins.map(function (p) { return makePin(p, true); }));
 
     function placePins() {
         var l0 = view.lon * RAD, f0 = view.lat * RAD;
-        projects.forEach(function (p, i) {
+        pinItems.forEach(function (p) {
             var l = p.lon * RAD, f = p.lat * RAD, dl = l - l0;
             var cosc = Math.sin(f0) * Math.sin(f) + Math.cos(f0) * Math.cos(f) * Math.cos(dl);
-            var b = pinEls[i];
+            var b = p.el;
             if (cosc < 0.06) { b.style.display = 'none'; return; }
             var x = Math.cos(f) * Math.sin(dl);
             var y = Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f) * Math.cos(dl);
@@ -195,12 +216,14 @@
         flight = { t0: null, from: from, dl: dl, dp: to.lat - from.lat, dur: reduceMotion ? 1 : 900 };
     }
 
-    // The list in globe.js announces every selection; only react to Mars projects.
+    // The list in globe.js announces every selection. A Mars project enlarges this globe.
+    // The challenge row keeps Earth in front and turns this globe toward the cave map.
     document.addEventListener('globeselect', function (e) {
         var p = e.detail && e.detail.project;
         var mine = !!p && p.body === 'mars';
         setActive(mine);
         if (mine) { flyTo(p); }
+        else if (p && p.challenge && challengePins.length) { flyTo(challengePins[0]); }
     });
 
     function tick(now) {

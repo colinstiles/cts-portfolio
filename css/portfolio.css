@@ -175,12 +175,13 @@ h1 em, h2 em {
 /* ---------- Globe ---------- */
 .globe-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }   /* start, not center: the list grows when a snippet opens and the globe must not shift */
 .globe-wrap { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; margin-inline: auto; }
-.globe { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.globe { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; overflow: hidden; }
 .globe:active { cursor: grabbing; }
 .globe svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .globe .sphere { fill: var(--paper-3); stroke: var(--rule); }
 .globe .graticule { fill: none; stroke: var(--rule); stroke-width: 0.5; opacity: 0.7; }
 .globe .land { fill: var(--olive-soft); stroke: var(--paper-2); stroke-width: 0.5; }
+.globe .state { fill: none; stroke: var(--night); stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
 .globe .pin { cursor: pointer; }
 .globe .pin circle.dot { fill: var(--brown); stroke: var(--paper); stroke-width: 2; }
 .globe .pin circle.halo { fill: var(--brown); opacity: 0.25; animation: pulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -218,6 +219,11 @@ h1 em, h2 em {
 .project-list .p-thumb:hover img { opacity: 0.88; }
 .project-list .p-thumb:focus-visible img { outline: 2px solid var(--olive); outline-offset: 2px; }
 .project-list .p-count { display: block; margin-top: 8px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.project-list .p-embed {
+    display: block; width: calc(100% - 28px); aspect-ratio: 16 / 10; margin: 4px 14px 0;
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-3);
+}
+.project-list a.p-count { margin: 8px 14px 16px; text-decoration: none; }
 .project-list .p-open { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown); text-decoration: none; white-space: nowrap; }
 
 /* ---------- Mars globe (js/mars.js) ---------- */
@@ -242,17 +248,16 @@ h1 em, h2 em {
 }
 .mars-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); pointer-events: none; }
 .mars-pin {
-    position: absolute; z-index: 3; width: 14px; height: 14px; padding: 0; border-radius: 50%;
-    background: #F5F5DC; border: 3px solid #2E3A1B; cursor: pointer; transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 2px rgba(247, 244, 234, 0.85);
+    position: absolute; z-index: 3; width: 11px; height: 11px; padding: 0; border-radius: 50%;
+    background: var(--brown); border: 2px solid var(--paper); cursor: pointer; transform: translate(-50%, -50%);
 }
 .mars-pin::before { content: ''; position: absolute; inset: -9px; }                /* larger hit area */
 .mars-pin::after {
-    content: ''; position: absolute; inset: -3px; border-radius: 50%; background: #F5F5DC; opacity: 0.4;
+    content: ''; position: absolute; inset: -3px; border-radius: 50%; background: var(--brown); opacity: 0.4;
     animation: pulse 2.4s ease-out infinite;
 }
-.mars-pin:hover, .mars-globe.active .mars-pin { background: #8B4513; }
-.mars-pin:focus-visible { outline: 2px solid #F5F5DC; outline-offset: 3px; }
+.mars-pin:hover, .mars-globe.active .mars-pin { background: var(--olive); }
+.mars-pin:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 
 /* Card for an app project (thumbnail + text + launch button) inside the expanding project row */
 .project-list .p-app { display: flex; gap: 16px; align-items: flex-start; margin: 4px 14px 16px; }
@@ -286,12 +291,16 @@ h1 em, h2 em {
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); border-color: var(--olive); color: inherit; }
-.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--paper-3); }
+.card img, .card-embed { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--paper-3); }
+.card-media { position: relative; }
+.card-embed { display: block; border: 0; pointer-events: none; }
+.card-media-link { position: absolute; inset: 0; }
 .card img.logo { object-fit: scale-down; object-position: center; background: #000; }      /* small logo: show at natural size on black, never upscaled */
 .group-title { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .center + .group-title { margin-top: 72px; }
 .card-grid + .group-title { margin-top: 163px; }   /* matches the Maps group's total gap: .center's 40px margin + ~51px "Browse all" button + 72px base gap, since this group has no such button before its heading */
 .card-body { padding: 20px 22px 24px; }
+a.card-body { color: inherit; text-decoration: none; }
 .card-body .eyebrow { margin-bottom: 8px; color: var(--brown); }
 .card-body h3 { margin-bottom: 8px; }
 .card-body p:last-child { margin: 0; font-size: 0.93rem; color: var(--ink-3); }

@@ -6,7 +6,7 @@ Personal GIS portfolio site for Colin T. Stiles, hosted on GitHub Pages.
 
 Live site: [colinstiles.com](https://colinstiles.com)
 
-Last Updated: 2026-11-09
+Last Updated: 2026-12-07
 
 ## Overview
 
