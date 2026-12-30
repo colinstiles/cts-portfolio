@@ -26,8 +26,22 @@ NOTICE text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 .env.example text eol=lf
+.nvmrc text eol=lf
+.node-version text eol=lf
+package-lock.json text eol=lf
+
+# Web sources
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.svg text eol=lf
+*.webmanifest text eol=lf
+CNAME text eol=lf
 
 # Binary files
+*.zip binary
+*.ico binary
 *.shp binary
 *.shx binary
 *.dbf binary

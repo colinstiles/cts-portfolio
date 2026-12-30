@@ -1,0 +1,21 @@
+{
+  "name": "cts-portfolio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Portfolio preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "DavidAnson.vscode-markdownlint",
+        "EditorConfig.EditorConfig",
+        "html-validate.vscode-html-validate"
+      ]
+    }
+  },
+  "postCreateCommand": "bash scripts/setup.sh"
+}

@@ -2,6 +2,50 @@
 
 This document defines standard operating procedures, environmental constraints, and coding standards for AI coding agents working in Tennessee Department of Agriculture (TDA) GIS and Analytics repositories.
 
+## Portfolio development environment
+
+This repository is a static HTML/CSS/JS portfolio published on GitHub Pages at [colinstiles.com](https://colinstiles.com). Pages currently publishes the `main` branch from `/`. Do not change that hosting source, build command, output directory, or publish settings.
+
+### Setup
+
+Node.js 26.15.1 is required. Use the shared installer:
+
+```bash
+bash scripts/setup.sh
+```
+
+That script installs the pinned Node.js version when needed and runs `npm ci`. Failures must stop the setup; do not hide install errors.
+
+The same script is used by:
+
+- `.devcontainer/devcontainer.json`
+- `.cursor/environment.json`
+- `.github/workflows/ci.yml`
+
+### Build, test, and preview
+
+```bash
+npm run build
+npm run check:html
+npm run check:links
+npm run preview
+```
+
+`npm run build` copies the publishable site into `dist/` for local preview and CI. GitHub Pages still publishes the repository root. Preview serves `dist/` on port 8080: `http://localhost:8080/`.
+
+CI runs the shared setup, `npm ci`, the static build, HTML validation, and internal link checks on pull requests.
+
+### Secrets
+
+This site does not use environment variables. Do not add secrets, tokens, or `.env` files to the repository, issues, or pull requests. `.gitignore` covers `.env*`.
+
+### What not to touch
+
+- Do not change GitHub Pages hosting, DNS, billing, or branch protection.
+- Do not change the Pages source (`main` / `/`), custom domain, or publish settings.
+- The repository tracks both `cartography-portfolios-main.zip` and the extracted copy at `cartography-portfolios-main/`. Leave both copies in place unless the owner asks to remove one.
+- Do not push directly to `main`. Open a pull request.
+
 These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
 
 ## Cursor and Grok

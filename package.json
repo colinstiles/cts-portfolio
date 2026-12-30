@@ -1,0 +1,23 @@
+{
+  "name": "cts-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static GIS portfolio site for Colin T. Stiles, hosted on GitHub Pages.",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && serve dist --listen 8080 --no-clipboard --no-port-switching",
+    "check:html": "html-validate index.html map-gallery.html",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "npm run check:html && npm run check:links",
+    "lint": "npm run check:html"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "serve": "^14.2.8"
+  }
+}
